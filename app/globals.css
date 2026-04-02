@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --charcoal: #1a1a1a;
+  --off-white: #f5f0eb;
+  --orange: #e8702a;
+  --gold: #c9a84c;
+  --muted: #6b6b6b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #111111;
+  color: #f5f0eb;
+  font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', 'メイリオ', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #e8702a; border-radius: 2px; }
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #c9a84c 0%, #e8c97a 50%, #c9a84c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-orange {
+  background: linear-gradient(135deg, #e8702a 0%, #f5a623 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gradient-gold {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.3);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #e8702a;
+  outline-offset: 2px;
+}
+
+.cta-btn {
+  position: relative;
+  overflow: hidden;
+  /* タップ時の遅延を排除 */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.cta-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.cta-btn:hover::after { opacity: 1; }
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(232, 112, 42, 0.42);
+}
+.cta-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(232, 112, 42, 0.25);
+}
+
+/* スマホ: hover エフェクトを無効化してタップ反応を優先 */
+@media (hover: none) {
+  .cta-btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .cta-btn:active {
+    transform: scale(0.97);
+    opacity: 0.88;
+  }
+}
+
+.catch-card { transition: transform 0.25s ease; }
+.catch-card:hover { transform: scale(1.04); }
+
+.section-divider {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, #e8702a, #c9a84c);
+  margin: 0 auto 1.5rem;
+}
+
+/* 白背景物撮り画像コンテナ — 暗いLPへの自然な馴染み */
+.product-img-wrap {
+  box-shadow:
+    0 0 0 1px rgba(245, 240, 235, 0.06),
+    0 8px 32px rgba(0, 0, 0, 0.28);
 }
