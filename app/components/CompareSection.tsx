@@ -85,9 +85,9 @@ export default function CompareSection() {
 
       <div className="max-w-5xl mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          initial={{ y: 24 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center mb-14"
         >
@@ -109,9 +109,11 @@ export default function CompareSection() {
             {models.map((m, i) => (
               <motion.div
                 key={m.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
+                initial={{ y: 24 }}
+                whileInView={{ y: 0 }}
+                whileHover={{ y: -4, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: i * 0.12, ease: "easeOut" }}
                 className={`relative w-[78vw] max-w-[300px] sm:w-auto sm:max-w-none flex-shrink-0 sm:flex-shrink snap-start rounded-2xl border p-5 sm:p-6 ${
                   m.highlight
@@ -166,9 +168,9 @@ export default function CompareSection() {
 
         {/* 比較テーブル（PC） */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
+          initial={{ y: 24 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mt-10 hidden sm:block overflow-hidden rounded-2xl border border-[#f5f0eb]/8"
         >

@@ -38,8 +38,8 @@ export default function HeroSection() {
 
         {/* シリーズ名バッジ */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 16, scale: 0.98 }}
+          animate={{ y: 0, scale: 1 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
           className="inline-flex items-center gap-2 mb-6 sm:mb-8"
         >
@@ -52,8 +52,8 @@ export default function HeroSection() {
 
         {/* メインキャッチコピー — モバイルは3.5xl */}
         <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 24, scale: 0.98 }}
+          animate={{ y: 0, scale: 1 }}
           transition={{ duration: 0.65, ease: "easeOut", delay: 0.12 }}
           className="text-[2.4rem] leading-[1.15] sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-4 sm:mb-6"
         >
@@ -64,8 +64,8 @@ export default function HeroSection() {
 
         {/* サブコピー */}
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 16, scale: 0.98 }}
+          animate={{ y: 0, scale: 1 }}
           transition={{ duration: 0.55, ease: "easeOut", delay: 0.26 }}
           className="text-[0.82rem] sm:text-base md:text-lg text-[#b0a89a] max-w-xl mx-auto leading-relaxed mb-8 sm:mb-12"
         >
@@ -76,8 +76,8 @@ export default function HeroSection() {
 
         {/* CTAボタン */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 14, scale: 0.98 }}
+          animate={{ y: 0, scale: 1 }}
           transition={{ duration: 0.55, ease: "easeOut", delay: 0.38 }}
           className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto items-center"
         >
@@ -100,8 +100,8 @@ export default function HeroSection() {
 
         {/* ── 3モデル横並び（スマホでも大きめに） ── */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 24, scale: 0.98 }}
+          animate={{ y: 0, scale: 1 }}
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.54 }}
           className="flex justify-center gap-5 sm:gap-8 mt-12 sm:mt-16"
         >
@@ -117,15 +117,13 @@ export default function HeroSection() {
             >
               {/* モバイル: 22vw相当、PC: 80px固定 — 白背景物撮り用 */}
               <div className="relative w-[22vw] h-[22vw] max-w-[88px] max-h-[88px] sm:w-20 sm:h-20 rounded-full overflow-hidden border border-[#f5f0eb]/12 bg-[#f0ebe3] group-hover:border-[#e8702a]/40 transition-colors duration-300 shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
-                <div className="absolute inset-[10%]">
-                  <Image
-                    src={item.src}
-                    alt={item.label}
-                    fill
-                    className="object-contain group-hover:scale-105 transition-transform duration-300"
-                    sizes="88px"
-                  />
-                </div>
+                <Image
+                  src={item.src}
+                  alt={item.label}
+                  fill
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                  sizes="88px"
+                />
               </div>
               <span className="text-[10px] sm:text-[11px] text-[#b0a89a] tracking-wide group-hover:text-[#e8702a] transition-colors duration-200">
                 {item.label}
@@ -137,8 +135,8 @@ export default function HeroSection() {
 
       {/* スクロール誘導 */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        initial={{}}
+        animate={{}}
         transition={{ delay: 1.1, duration: 0.6 }}
         className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-10"
       >

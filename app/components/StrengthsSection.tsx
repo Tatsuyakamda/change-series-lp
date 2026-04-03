@@ -64,9 +64,9 @@ export default function StrengthsSection() {
 
       <div className="max-w-4xl mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          initial={{ y: 24 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center mb-16"
         >
@@ -83,9 +83,9 @@ export default function StrengthsSection() {
           {strengths.map((s, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -24 : 24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-30px" }}
+              initial={{ x: i % 2 === 0 ? -24 : 24 }}
+              whileInView={{ x: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
               className="group flex items-start gap-5 p-5 sm:p-6 rounded-2xl bg-[#1a1a1a]/60 border border-[#f5f0eb]/5 hover:border-[#e8702a]/25 transition-colors duration-300"
             >

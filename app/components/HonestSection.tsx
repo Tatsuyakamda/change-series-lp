@@ -30,9 +30,9 @@ export default function HonestSection() {
     <section className="py-16 sm:py-24 bg-[#111111] relative overflow-hidden">
       <div className="max-w-4xl mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          initial={{ y: 24 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mb-14"
         >
@@ -49,9 +49,9 @@ export default function HonestSection() {
 
         {/* 上部の引用 */}
         <motion.blockquote
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          initial={{ y: 16 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="relative mb-10 pl-5 border-l-2 border-[#c9a84c]"
         >
@@ -66,9 +66,9 @@ export default function HonestSection() {
           {demerits.map((d, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-30px" }}
+              initial={{ y: 16 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: i * 0.09, ease: "easeOut" }}
               className="p-5 rounded-xl bg-[#1a1a1a]/50 border border-[#f5f0eb]/5"
             >
@@ -90,9 +90,9 @@ export default function HonestSection() {
 
         {/* 締めメッセージ */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          initial={{ y: 16 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5, delay: 0.3 }}
           className="mt-10 p-6 rounded-2xl bg-gradient-to-br from-[#1e1a0e] to-[#1a1a1a] border border-[#c9a84c]/20"
         >

@@ -1,8 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
 
 const problems = [
   {
@@ -33,14 +31,11 @@ const problems = [
 ];
 
 function ProblemCard({ problem, index }: { problem: typeof problems[0]; index: number }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
-
   return (
     <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: -20 }}
-      animate={isInView ? { opacity: 1, x: 0 } : {}}
+      initial={{ x: -20 }}
+      whileInView={{ x: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
       className="flex items-start gap-4 p-5 rounded-xl bg-[#1a1a1a]/60 border border-[#f5f0eb]/5"
     >
@@ -58,9 +53,6 @@ function ProblemCard({ problem, index }: { problem: typeof problems[0]; index: n
 }
 
 export default function ProblemSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-
   return (
     <section className="py-16 sm:py-24 bg-[#111111] relative overflow-hidden">
       {/* 背景アクセント */}
@@ -68,9 +60,9 @@ export default function ProblemSection() {
 
       <div className="max-w-4xl mx-auto px-6">
         <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 24 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 24 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center mb-14"
         >
@@ -93,9 +85,9 @@ export default function ProblemSection() {
 
         {/* 締め */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
+          initial={{ y: 20 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
           className="mt-12 text-center"
         >

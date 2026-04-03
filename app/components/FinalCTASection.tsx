@@ -58,9 +58,9 @@ export default function FinalCTASection() {
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         {/* ヘッドライン */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          initial={{ y: 24 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center mb-12 sm:mb-16"
         >
@@ -80,9 +80,11 @@ export default function FinalCTASection() {
           {ctaProducts.map((p, i) => (
             <motion.div
               key={p.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
+              initial={{ y: 24 }}
+              whileInView={{ y: 0 }}
+              whileHover={{ y: -4, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
               className={`relative flex flex-col rounded-2xl overflow-hidden border ${
                 p.highlight
@@ -92,19 +94,15 @@ export default function FinalCTASection() {
             >
               {/* スマホは横並び、PCは縦積み */}
               <div className="flex sm:flex-col">
-                {/* 画像 — 白背景物撮り用 */}
+                {/* 画像 */}
                 <div className="relative w-28 sm:w-full flex-shrink-0 aspect-square sm:aspect-[4/3] bg-[#f0ebe3] overflow-hidden">
-                  <div className="absolute inset-0 p-2 sm:p-3">
-                    <div className="relative w-full h-full">
-                      <Image
-                        src={p.image}
-                        alt={p.name}
-                        fill
-                        className="object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.10)]"
-                        sizes="(max-width: 640px) 112px, 33vw"
-                      />
-                    </div>
-                  </div>
+                  <Image
+                    src={p.image}
+                    alt={p.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 112px, 33vw"
+                  />
                   {/* タグ */}
                   <div className="absolute top-2 left-2 sm:top-3 sm:left-3 z-10">
                     <span className={`text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full ${p.tagColor}`}>
@@ -135,9 +133,9 @@ export default function FinalCTASection() {
 
         {/* 締めメッセージ */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          initial={{ y: 16 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-center"
         >

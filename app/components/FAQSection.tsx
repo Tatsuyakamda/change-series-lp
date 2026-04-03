@@ -47,8 +47,8 @@ function FAQItem({ item, index }: { item: typeof faqs[0]; index: number }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 16 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-30px" }}
       transition={{ duration: 0.45, delay: index * 0.07, ease: "easeOut" }}
       className="border-b border-[#f5f0eb]/8 last:border-none"
@@ -100,8 +100,8 @@ export default function FAQSection() {
     <section className="py-16 sm:py-24 bg-[#0d0d0d] relative overflow-hidden">
       <div className="max-w-3xl mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 24 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center mb-14"

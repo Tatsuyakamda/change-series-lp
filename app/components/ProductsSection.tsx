@@ -74,9 +74,9 @@ export default function ProductsSection() {
 
       <div className="max-w-5xl mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          initial={{ y: 24 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center mb-16"
         >
@@ -93,9 +93,11 @@ export default function ProductsSection() {
           {products.map((p, i) => (
             <motion.div
               key={p.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
+              initial={{ y: 30 }}
+              whileInView={{ y: 0 }}
+              whileHover={{ y: -4, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.6, delay: 0.05, ease: "easeOut" }}
               className={`grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 p-6 sm:p-8 rounded-2xl border ${
                 p.highlight
@@ -103,20 +105,15 @@ export default function ProductsSection() {
                   : "border-[#f5f0eb]/7 bg-[#1a1a1a]/50"
               }`}
             >
-              {/* 画像 — 白背景物撮り用: オフホワイト背景 + contain + パディング */}
+              {/* 画像 */}
               <div className={`relative rounded-xl overflow-hidden aspect-square sm:aspect-[4/3] bg-[#f0ebe3] ${i % 2 !== 0 ? "sm:order-2" : ""} product-img-wrap`}>
-                {/* absolute inset-0 + padding → inner relative → Image fill（Next.js fill の要件を満たす） */}
-                <div className="absolute inset-0 p-3 sm:p-4">
-                  <div className="relative w-full h-full">
-                    <Image
-                      src={p.image}
-                      alt={p.name}
-                      fill
-                      className="object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.12)]"
-                      sizes="(max-width: 640px) 100vw, 50vw"
-                    />
-                  </div>
-                </div>
+                <Image
+                  src={p.image}
+                  alt={p.name}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                />
               </div>
 
               {/* テキスト */}

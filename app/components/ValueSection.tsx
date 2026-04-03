@@ -55,9 +55,9 @@ export default function ValueSection() {
 
       <div className="max-w-5xl mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          initial={{ y: 24 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center mb-16"
         >
@@ -73,25 +73,20 @@ export default function ValueSection() {
 
         {/* シンカー画像 */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-60px" }}
+          initial={{ scale: 0.97 }}
+          whileInView={{ scale: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="relative w-full max-w-2xl mx-auto mb-14 rounded-2xl overflow-hidden"
         >
-          {/* 白背景物撮り用: オフホワイト背景 + contain */}
           <div className="aspect-[16/7] relative bg-[#f0ebe3]">
-            <div className="absolute inset-0 p-3 sm:p-5">
-              <div className="relative w-full h-full">
-                <Image
-                  src="/images/change55-sinkers.jpg"
-                  alt="シンカー変更の様子"
-                  fill
-                  className="object-contain drop-shadow-[0_4px_20px_rgba(0,0,0,0.12)]"
-                  sizes="(max-width: 768px) 100vw, 672px"
-                />
-              </div>
-            </div>
+            <Image
+              src="/images/change55-sinkers.jpg"
+              alt="シンカー変更の様子"
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 672px"
+            />
             {/* テキストはピル型で画像に重ねない */}
             <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 flex flex-col gap-1">
               <span className="inline-block text-[9px] sm:text-[10px] tracking-widest text-[#c9a84c] uppercase bg-[#111]/75 backdrop-blur-sm px-2.5 py-1 rounded-full w-fit">
@@ -109,9 +104,9 @@ export default function ValueSection() {
           {values.map((v, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
+              initial={{ y: 24 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
               className="group relative p-6 rounded-2xl bg-[#1a1a1a]/70 border border-[#f5f0eb]/6 hover:border-[#e8702a]/30 transition-colors duration-300"
             >
